@@ -1,6 +1,6 @@
 @font-face { font-family: Rubik; src: url(fonts/rubik-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 /* Pink is ink: it appears only where a pen has been. */
-:root { --ink: #f0f; --text: #1d2026; --quiet: #596070; --page: #eceef2; --paper: #fff; --frame: #7d8089; }
+:root { --ink: #f0f; --text: #1d2026; --quiet: #596070; --page: #eceef2; --paper: #fff; --frame: #2b2e36; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--page); color: var(--text); font: 17px/1.5 system-ui, -apple-system, sans-serif; }
 .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
@@ -55,7 +55,9 @@ ol p { margin-top: 6px; color: var(--quiet); }
 dl { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; }
 dt { font-weight: 650; }
 dd { color: var(--quiet); }
-footer { border-top: 1px solid #cfd3db; padding-block: 24px 40px; color: var(--quiet); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+footer { border-top: 1px solid #cfd3db; padding-block: 24px; color: var(--quiet); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+
+.made { padding-block: 20px 52px; text-align: center; font: 800 21px/1.5 Rubik, system-ui, sans-serif; }
 
 @media (max-width: 800px) {
 	.top { padding-top: 36px; }

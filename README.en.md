@@ -73,3 +73,5 @@ Turn off "Open at Login" in the menu, quit Pinkshot, then delete it from Applica
 ## Licence
 
 [MIT](LICENSE). The heading font on the page is Rubik, under the [OFL](docs/fonts/OFL.txt).
+
+<p align="center"><b>Proudly made in Saudi Arabia 🇸🇦</b></p>

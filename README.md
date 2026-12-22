@@ -82,4 +82,6 @@ cd pinkshot
 
 التطبيق مفتوح المصدر برخصة [MIT](LICENSE)، وخط العناوين في الموقع هو Rubik برخصة [OFL](docs/fonts/OFL.txt).
 
+<p align="center"><b>صنع بفخر في السعودية 🇸🇦</b></p>
+
 </div>
