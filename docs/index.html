@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pinkshot: صوّر، حدّد، الصق</title>
-<meta name="description" content="تطبيق مجاني للماك: حدّد جزءًا من الشاشة، وارسم عليه بالوردي، والصقه في أي مكان.">
+<meta name="description" content="تطبيق مجاني للماك: صوّر أي جزء من شاشتك، وارسم عليه بالوردي، والصقه وين ما تبي.">
 <link rel="canonical" href="https://omarafet.github.io/pinkshot/">
 <link rel="alternate" hreflang="ar" href="https://omarafet.github.io/pinkshot/">
 <link rel="alternate" hreflang="en" href="https://omarafet.github.io/pinkshot/en/">
 <meta property="og:title" content="Pinkshot: صوّر، حدّد، الصق">
-<meta property="og:description" content="تطبيق مجاني للماك: حدّد جزءًا من الشاشة، وارسم عليه بالوردي، والصقه في أي مكان.">
+<meta property="og:description" content="تطبيق مجاني للماك: صوّر أي جزء من شاشتك، وارسم عليه بالوردي، والصقه وين ما تبي.">
 <meta property="og:url" content="https://omarafet.github.io/pinkshot/">
 <meta property="og:image" content="https://omarafet.github.io/pinkshot/banner.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,36 +24,36 @@
 </nav>
 <header class="wrap top">
 	<h1>صوّر، حدّد، الصق.</h1>
-	<p class="lead">تطبيق مجاني للماك: حدّد جزءًا من الشاشة، وارسم عليه بالوردي، والصقه في Claude Code أو Discord أو أي مكان.</p>
+	<p class="lead">تطبيق مجاني للماك: صوّر أي جزء من شاشتك، وارسم عليه بالوردي، والصقه في Claude Code أو Discord أو وين ما تبي.</p>
 	<div class="ways">
 		<div>
-			<h2>الصق هذا في وكيل الذكاء الاصطناعي</h2>
-			<code id="prompt">ثبّت Pinkshot على هذا الماك باتباع https://omarafet.github.io/pinkshot/agents.md</code>
+			<h2>انسخ هذا وعطه الـ AI حقك</h2>
+			<code id="prompt">ثبّت لي Pinkshot على الماك، وامش على الخطوات هنا: https://omarafet.github.io/pinkshot/agents.md</code>
 			<span class="ring">
 				<svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M250 22C190 0 60-4 20 30c-38 34 34 74 122 74 84 0 134-26 130-56C268 12 170 2 92 10"/></svg>
 				<button class="button" data-copy="prompt">انسخ الطلب</button>
 			</span>
 		</div>
 		<div>
-			<h2>أو الصق هذا في Terminal</h2>
+			<h2>أو الصق هذا بنفسك في Terminal</h2>
 			<code id="line" dir="ltr">curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash</code>
 			<span class="ring"><button class="button" data-copy="line">انسخ الأمر</button></span>
 		</div>
 	</div>
-	<p class="small">يحتاج macOS 14 أو أحدث. تستطيع أن تقرأ <a href="install.sh">السكربت</a> قبل تشغيله.</p>
+	<p class="small">يشتغل على macOS 14 وأحدث. وإذا ودك، اقرأ <a href="install.sh">السكربت</a> قبل ما تشغّله.</p>
 </header>
 
 <main>
 	<section class="wrap" aria-label="جرّبه">
 		<div class="shot">
-			<canvas id="shot" width="2120" height="1040" role="img" aria-label="صورة شاشة لصفحة حجز مخيم، زر البحث فيها خارج عن المحاذاة. ارسم عليها بالمؤشر."></canvas>
+			<canvas id="shot" width="2120" height="1040" role="img" aria-label="صورة شاشة لصفحة حجز مخيم، زر البحث فيها مو في مكانه. ارسم عليها بالماوس."></canvas>
 			<div class="bar"><button id="copy">انسخ</button><button id="undo">تراجع</button></div>
 		</div>
-		<p class="note" id="note" role="status">جرّبه هنا: ارسم على الصورة، وانسخها، والصقها في أي مكان.</p>
+		<p class="note" id="note" role="status">جرّبه هنا: ارسم على الصورة، وانسخها، والصقها وين ما تبي.</p>
 	</section>
 
 	<section class="wrap install" id="install">
-		<h2>جهّزه في ثلاث خطوات</h2>
+		<h2>ثلاث خطوات ويصير جاهز</h2>
 		<ol>
 			<li>
 				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
@@ -63,7 +63,7 @@
 					<path class="mark" d="M60 110c22 4 44-2 68 1"/>
 				</svg></div>
 				<h3>ثبّته</h3>
-				<p>انسخ أحد السطرين في الأعلى، وسيثبّت الوكيل أو Terminal التطبيق ويفتحه لك.</p>
+				<p>انسخ واحد من السطرين اللي فوق، والـ AI أو Terminal يثبّت لك التطبيق ويفتحه.</p>
 			</li>
 			<li>
 				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
@@ -75,7 +75,7 @@
 					<path class="mark" d="M288 98c-20-12-50-6-52 16-2 20 28 28 46 20 18-9 20-30 2-38-8-4-20-4-28-2"/>
 				</svg></div>
 				<h3>فعّل الإذن</h3>
-				<p>في نافذة Pinkshot اضغط Open Settings، ثم فعّل Pinkshot، ثم اختر Quit &amp; Reopen. هذا الإذن لا يفعّله إلا أنت.</p>
+				<p>في نافذة Pinkshot اضغط Open Settings، وفعّل Pinkshot، وبعدها اختر Quit &amp; Reopen. هذا الإذن ما أحد يقدر يفعّله غيرك.</p>
 			</li>
 			<li>
 				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
@@ -84,28 +84,28 @@
 					<path class="mark" d="M58 131c60 6 140-6 206-1"/>
 				</svg></div>
 				<h3>اضغط Shift Command 2</h3>
-				<p>حدّد جزءًا من الشاشة وارسم. اضغط الاختصار نفسه مرة ثانية، وستجد الصورة منسوخة.</p>
+				<p>صوّر الجزء اللي تبيه وارسم عليه. اضغط نفس الاختصار مرة ثانية، وتلقى الصورة منسوخة.</p>
 			</li>
 		</ol>
 	</section>
 
 	<section class="wrap more">
 		<div>
-			<h2>ماذا يفعل بشاشتك؟</h2>
-			<p>يلتقط صورة عندما تضغط الاختصار، وينسخها لك. لا يحفظ أي صورة على جهازك، ولا يتصل بالإنترنت.</p>
-			<p>يطلب macOS هذا الإذن لأن أي تطبيق يصوّر الشاشة يستطيع أن يراها. <a href="https://github.com/OmarAfet/pinkshot">الكود مفتوح</a>، فتستطيع أن تتأكد بنفسك.</p>
+			<h2>وش يسوي بشاشتك؟</h2>
+			<p>يصوّر بس لما تضغط الاختصار، وينسخ لك الصورة. ما يحفظ أي صورة على جهازك، وما يتصل بالإنترنت أبدًا.</p>
+			<p>الماك يطلب هذا الإذن لأن أي تطبيق يصوّر الشاشة يقدر يشوفها. <a href="https://github.com/OmarAfet/pinkshot">الكود مفتوح</a>، وتقدر تتأكد بنفسك.</p>
 		</div>
 		<div>
 			<h2>الاختصارات</h2>
 			<dl>
-				<dt>اسحب</dt><dd>يرسم خطًا</dd>
-				<dt>اضغط</dt><dd>يضع نقطة</dd>
-				<dt><bdi dir="ltr">⌘Z</bdi></dt><dd>يتراجع عن آخر علامة</dd>
-				<dt><bdi dir="ltr">⇧⌘2</bdi></dt><dd>ينسخ ويغلق، حتى لو لم ترسم شيئًا</dd>
-				<dt><bdi dir="ltr">⇧⌘1</bdi></dt><dd>يصوّر وينسخ مباشرة دون رسم</dd>
-				<dt>Esc</dt><dd>يغلق دون نسخ</dd>
+				<dt>اسحب</dt><dd>يرسم خط</dd>
+				<dt>اضغط</dt><dd>يحط نقطة</dd>
+				<dt><bdi dir="ltr">⌘Z</bdi></dt><dd>يمسح آخر شي رسمته</dd>
+				<dt><bdi dir="ltr">⇧⌘2</bdi></dt><dd>ينسخ ويقفل، حتى لو ما رسمت شي</dd>
+				<dt><bdi dir="ltr">⇧⌘1</bdi></dt><dd>يصوّر وينسخ على طول بدون رسم</dd>
+				<dt>Esc</dt><dd>يقفل بدون نسخ</dd>
 			</dl>
-			<p>من أيقونته في شريط القوائم تستطيع أن توقفه، أو تغيّر الاختصار، أو تمنع فتحه مع تشغيل الماك.</p>
+			<p>من أيقونته في الشريط اللي فوق تقدر توقفه، أو تغيّر الاختصار، أو تخليه ما يفتح مع تشغيل الماك.</p>
 		</div>
 	</section>
 </main>
@@ -113,10 +113,10 @@
 <footer class="wrap">
 	<span>مجاني، برخصة MIT.</span>
 	<a href="https://github.com/OmarAfet/pinkshot">الكود على GitHub</a>
-	<a href="https://github.com/OmarAfet/pinkshot#التثبيت">طرق تثبيت أخرى</a>
-	<a href="agents.md">لوكلاء الذكاء الاصطناعي</a>
-	<a href="https://github.com/OmarAfet/pinkshot/issues">أبلغ عن مشكلة</a>
-	<a href="https://github.com/OmarAfet/pinkshot#إزالة-التطبيق">إزالة التطبيق</a>
+	<a href="https://github.com/OmarAfet/pinkshot#التثبيت">طرق ثانية للتثبيت</a>
+	<a href="agents.md">تعليمات للـ AI</a>
+	<a href="https://github.com/OmarAfet/pinkshot/issues">عندك مشكلة؟ بلّغنا</a>
+	<a href="https://github.com/OmarAfet/pinkshot#إزالة-التطبيق">احذف التطبيق</a>
 </footer>
 <p class="wrap made">صنع بفخر في السعودية 🇸🇦</p>
 

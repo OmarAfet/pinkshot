@@ -55,7 +55,7 @@ ol p { margin-top: 6px; color: var(--quiet); }
 dl { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; }
 dt { font-weight: 650; }
 dd { color: var(--quiet); }
-footer { border-top: 1px solid #cfd3db; padding-block: 24px; color: var(--quiet); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+footer { border-top: 1px solid #cfd3db; padding-block: 24px; color: var(--quiet); font-size: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; }
 
 .made { padding-block: 20px 52px; text-align: center; font: 800 21px/1.5 Rubik, system-ui, sans-serif; }
 

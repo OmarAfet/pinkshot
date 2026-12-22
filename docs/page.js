@@ -1,11 +1,11 @@
 const arabic = document.documentElement.lang === "ar";
 const words = arabic ? {
 	brand: "سَمَر", one: "المخيمات", two: "التجارب", three: "عن العلا",
-	title: "ليلة تحت نجوم العلا", line: "مخيمات صغيرة بين الجبال، بعيدة عن الزحام.",
+	title: "ليلة تحت نجوم العلا", line: "مخيمات صغيرة بين الجبال، بعيد عن الزحمة.",
 	where: "الوجهة", place: "العلا", from: "الوصول", fromDay: "12 فبراير", to: "المغادرة", toDay: "15 فبراير",
 	guests: "الضيوف", count: "شخصان", search: "ابحث",
-	copied: "تم النسخ", pasteIt: "تم النسخ. الصقها في أي مكان.",
-	refused: "لم يسمح المتصفح بالنسخ. التطبيق نفسه ليس فيه هذا القيد.",
+	copied: "تم النسخ", pasteIt: "تم النسخ. الصقها وين ما تبي.",
+	refused: "المتصفح ما سمح بالنسخ. التطبيق نفسه ما عنده هالمشكلة.",
 } : {
 	brand: "Samar", one: "Camps", two: "Things to do", three: "About AlUla",
 	title: "Sleep under AlUla's stars", line: "Small camps between the cliffs, far from the crowds.",
