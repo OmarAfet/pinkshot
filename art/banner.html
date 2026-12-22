@@ -6,31 +6,34 @@
 <link rel="stylesheet" href="../docs/page.css">
 <style>
 .stage { position: fixed; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden; }
-.words { position: absolute; inset-block: 0; inset-inline-start: 84px; display: flex; flex-direction: column; justify-content: center; z-index: 1; }
-.words > img { position: absolute; top: 64px; width: 92px; }
-h1 { font-size: 172px; line-height: 1.24; letter-spacing: 0; text-wrap: nowrap; }
-h1:lang(en) { font-size: 136px; line-height: 1.2; }
-h1 span { display: block; width: fit-content; position: relative; }
-h1 svg { position: absolute; inset: -6% -13%; width: 126%; height: 116%; overflow: visible; }
-h1:lang(en) svg { inset: -2% -9%; width: 118%; height: 108%; }
-h1 path { fill: none; stroke: var(--ink); stroke-width: 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.url { position: absolute; bottom: 66px; font: 600 34px/1 system-ui, sans-serif; color: var(--text); direction: ltr; white-space: nowrap; }
-.shot { position: absolute; width: 1180px; top: 176px; inset-inline-start: 770px; padding-bottom: 10px; }
+.logo { position: absolute; top: 58px; inset-inline-start: 74px; width: 92px; }
+.url { position: absolute; bottom: 58px; inset-inline-start: 84px; font: 600 34px/1 system-ui, sans-serif; direction: ltr; }
+.url:lang(ar) { left: auto; right: 84px; }
+.steps { position: absolute; top: 158px; inset-inline-start: 84px; display: grid; grid-template-columns: auto auto; gap: 0 56px; align-items: center; }
+.word { font: 800 146px/196px Rubik, sans-serif; position: relative; width: fit-content; white-space: nowrap; }
+.word:lang(en) { font-size: 104px; }
+.word svg { position: absolute; inset: 0 -13%; width: 126%; height: 100%; overflow: visible; }
+.word path { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.keys { display: flex; gap: 10px; direction: ltr; width: fit-content; }
+.keys b { min-width: 82px; height: 82px; padding: 0 14px; display: grid; place-items: center; background: #fff; border-radius: 17px; box-shadow: 0 5px 0 #c9cdd6; font: 650 44px/1 system-ui, sans-serif; }
+.how p { margin-top: 15px; font: 600 35px/1.2 system-ui, sans-serif; color: var(--quiet); white-space: nowrap; }
+.shot { position: absolute; width: 960px; top: 214px; inset-inline-start: 900px; padding-bottom: 10px; }
 </style>
 <body>
 <div class="stage">
-<div class="words">
-	<img src="icon.svg" alt="">
-	<h1 id="head"></h1>
-	<p class="url">omarafet.github.io/pinkshot</p>
-</div>
+<img class="logo" src="icon.svg" alt="">
+<div class="steps" id="steps"></div>
+<p class="url">omarafet.github.io/pinkshot</p>
 <div class="shot"><canvas id="shot" width="2120" height="1040"></canvas></div>
 </div>
 <p id="note" hidden></p>
 <script>
-const lines = document.documentElement.lang === "ar" ? ["صوّر،", "حدّد،", "الصق."] : ["Snap it,", "circle it,", "paste it."];
-document.getElementById("head").innerHTML = lines.map((line, i) => `<span>${line}${i === 1
-	? '<svg viewBox="0 0 280 110" preserveAspectRatio="none"><path d="M250 22C190 0 60-4 20 30c-38 34 34 74 122 74 84 0 134-26 130-56C268 12 170 2 92 10"/></svg>' : ""}</span>`).join("");
+const steps = document.documentElement.lang === "ar"
+	? [["صوّر،", "⇧⌘2", "واسحب على الجزء"], ["حدّد،", "⇧⌘2", "وتنسخ لك"], ["الصق.", "⌘V", "وين ما تبي"]]
+	: [["Snap it,", "⇧⌘2", "and drag an area"], ["circle it,", "⇧⌘2", "and it is copied"], ["paste it.", "⌘V", "anywhere"]];
+const ring = '<svg viewBox="0 0 280 110" preserveAspectRatio="none"><path d="M250 22C190 0 60-4 20 30c-38 34 34 74 122 74 84 0 134-26 130-56C268 12 170 2 92 10"/></svg>';
+document.getElementById("steps").innerHTML = steps.map(([word, keys, how], i) => `<div class="word">${word}${i === 1 ? ring : ""}</div>
+	<div class="how"><div class="keys">${[...keys].map(key => `<b>${key}</b>`).join("")}</div><p>${how}</p></div>`).join("");
 </script>
 <script src="../docs/page.js"></script>
 </body>

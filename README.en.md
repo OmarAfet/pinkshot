@@ -4,7 +4,7 @@
 
 [العربية](README.md)
 
-Select an area of your Mac's screen, draw on it in pink, and paste it anywhere. Pinkshot is a menu
+Select an area of your Mac's screen, circle what matters, and paste it anywhere. Pinkshot is a menu
 bar app that uses about 12 MB of memory.
 
 ## Use
