@@ -1,0 +1,59 @@
+<img src="docs/icon.png" width="96" alt="">
+
+# Pinkshot
+
+Select an area of your Mac's screen, draw on it in pink, and paste it anywhere. Pinkshot is a menu
+bar app that uses about 12 MB of memory.
+
+## Use
+
+| Step | Do |
+|-|-|
+| Select an area | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd> (Space selects a window, Esc cancels) |
+| Draw | Drag for a line, click for a dot |
+| Undo | <kbd>⌘</kbd><kbd>Z</kbd> |
+| Copy and close | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd> again, or Return |
+| Close without a copy | Esc |
+
+The menu bar icon turns Pinkshot on and off, changes the shortcut, and controls the start at login.
+
+## Privacy
+
+Pinkshot has no network code. A picture goes to your clipboard and nowhere else: macOS writes one
+temporary file during the selection, and Pinkshot deletes it as soon as it has read it.
+
+macOS requires the Screen Recording permission for every app that takes screenshots, and only you
+can turn it on.
+
+## Install
+
+The first download is on its way. Until then, build it. It needs macOS 14 or later and Xcode.
+
+```sh
+git clone https://github.com/OmarAfet/pinkshot.git
+cd pinkshot
+./build.sh
+```
+
+## Change it
+
+The colour, pen width and window size are in [`src/Look.swift`](src/Look.swift). `./build.sh`
+builds, installs and starts the app. `./build.sh test` runs the tests, which do not touch your
+clipboard.
+
+## Decisions
+
+- **Swift and AppKit, no dependencies.** The menu bar item, the global shortcut and a window that
+  shows over a full-screen app without moving the screen are all AppKit parts.
+- **The selection is macOS's own `screencapture -i`**, so it looks and works as ⇧⌘4 does.
+- **The copy is sRGB**, so the pink in the file is exactly 255, 0, 255.
+- **The app moves itself to Applications** when it is opened from the disk image, so there is
+  nothing to drag.
+
+## Remove it
+
+Turn off "Open at Login" in the menu, quit Pinkshot, then delete it from Applications.
+
+## Licence
+
+[MIT](LICENSE)
