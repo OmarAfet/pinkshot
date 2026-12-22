@@ -4,11 +4,14 @@ import ServiceManagement
 @MainActor
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 	private lazy var item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-	private var hotKey: HotKey?
+	private var hotKeys: HotKeys?
 	private var selecting: Process?
 	private var editor: Editor?
 	private var recorder: ShortcutRecorder?
 	private var welcome: Welcome?
+
+	/// The tests put their own here.
+	var pasteboard = NSPasteboard.general
 
 	private var isEnabled: Bool {
 		get { UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true }
@@ -18,7 +21,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 	func applicationDidFinishLaunching(_ notification: Notification) {
 		if Install.moveToApplications() { return }
 		NSEvent.isMouseCoalescingEnabled = false
-		hotKey = HotKey { [weak self] in self?.shortcutPressed() }
+		hotKeys = HotKeys { [weak self] action in self?.shortcutPressed(action) }
 		let menu = NSMenu()
 		menu.delegate = self
 		item.menu = menu
@@ -65,39 +68,40 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 	private func showReady() {
 		welcome = Welcome(
 			title: "Ready",
-			text: "Press \(Shortcut.saved.label), select an area and draw. Press \(Shortcut.saved.label) again to copy it. Pinkshot is in the menu bar and opens at login.",
-			main: .init(title: "Try it") { [weak self] in self?.shortcutPressed() }
+			text: "Press \(Action.draw.shortcut.label), select an area and draw. Press it again to copy. \(Action.quick.shortcut.label) copies at once, without drawing. Pinkshot is in the menu bar and opens at login.",
+			main: .init(title: "Try it") { [weak self] in self?.shortcutPressed(.draw) }
 		) { [weak self] in self?.welcome = nil }
 	}
 
 	// MARK: The shortcut
 
-	/// First press: select an area. During the selection: cancel it. Over the drawing: copy it.
-	private func shortcutPressed() {
+	/// First press: select an area. During the selection: cancel it. Over the drawing: copy it with
+	/// the ink, whichever shortcut it is, so a wrong key never loses a drawing.
+	private func shortcutPressed(_ action: Action) {
 		welcome?.close()
 		if let editor {
 			editor.copy()
 		} else if let selecting {
 			selecting.terminate()
 		} else {
-			select()
+			select(for: action)
 		}
 	}
 
 	/// The system's own selection, with its cursor, its Space key for a window and its Esc.
-	private func select() {
+	private func select(for action: Action) {
 		guard CGPreflightScreenCaptureAccess() else {
 			askForPermission()
 			return
 		}
 		let file = FileManager.default.temporaryDirectory
 			.appendingPathComponent("pinkshot-\(UUID().uuidString).png")
-		let clipboardBefore = NSPasteboard.general.changeCount
+		let clipboardBefore = pasteboard.changeCount
 		let process = Process()
 		process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
 		process.arguments = ["-i", "-o", "-x", file.path]
 		process.terminationHandler = { _ in
-			Task { @MainActor in self.selected(file, clipboardBefore: clipboardBefore) }
+			Task { @MainActor in self.selected(file, for: action, clipboardBefore: clipboardBefore) }
 		}
 		do {
 			try process.run()
@@ -107,13 +111,19 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 		}
 	}
 
-	private func selected(_ file: URL, clipboardBefore: Int) {
+	func selected(_ file: URL, for action: Action, clipboardBefore: Int) {
 		selecting = nil
 		var data = try? Data(contentsOf: file)
 		try? FileManager.default.removeItem(at: file)
 		// With Control held, macOS sends the picture to the clipboard and writes no file.
-		if data == nil, NSPasteboard.general.changeCount != clipboardBefore {
-			data = NSPasteboard.general.data(forType: .png)
+		if data == nil, pasteboard.changeCount != clipboardBefore {
+			data = pasteboard.data(forType: .png)
+		}
+		if action == .quick {
+			guard let data else { return }
+			pasteboard.clearContents()
+			if pasteboard.setData(data, forType: .png) { showCopied() } else { NSSound.beep() }
+			return
 		}
 		let mouse = NSEvent.mouseLocation
 		guard let data,
@@ -122,7 +132,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 			let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }) ?? .main
 		else { return }
 		editor = Editor(
-			image: image, on: screen, shortcut: Shortcut.saved.label, pasteboard: .general
+			image: image, on: screen, shortcut: Action.draw.shortcut.label, pasteboard: pasteboard
 		) { [weak self] copied in
 			self?.editor = nil
 			if copied { self?.showCopied() }
@@ -145,14 +155,19 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 	private func applyEnabled() {
 		icon("pencil.tip.crop.circle")
 		item.button?.appearsDisabled = !isEnabled
-		if isEnabled { hotKey?.register(Shortcut.saved) } else { hotKey?.unregister() }
+		hotKeys?.unregisterAll()
+		guard isEnabled else { return }
+		for action in Action.allCases { hotKeys?.register(action.shortcut, for: action) }
 	}
 
 	func menuNeedsUpdate(_ menu: NSMenu) {
 		menu.removeAllItems()
 		add("Enabled", #selector(toggleEnabled), to: menu).state = isEnabled ? .on : .off
 		menu.addItem(.separator())
-		add("Shortcut: \(Shortcut.saved.label)  (change…)", #selector(changeShortcut), to: menu)
+		for action in Action.allCases {
+			add("\(action.title): \(action.shortcut.label)  (change…)", #selector(changeShortcut), to: menu)
+				.representedObject = action
+		}
 		add("Open at Login", #selector(toggleLogin), to: menu).state =
 			SMAppService.mainApp.status == .enabled ? .on : .off
 		menu.addItem(.separator())
@@ -184,14 +199,19 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 		}
 	}
 
-	@objc private func changeShortcut() {
-		guard recorder == nil else { return }
-		hotKey?.unregister()
-		recorder = ShortcutRecorder { [weak self] shortcut in
+	@objc private func changeShortcut(_ entry: NSMenuItem) {
+		guard recorder == nil, let action = entry.representedObject as? Action else { return }
+		hotKeys?.unregisterAll()
+		recorder = ShortcutRecorder(for: action) { [weak self] shortcut in
 			guard let self else { return }
 			recorder = nil
 			if let shortcut {
-				if hotKey?.register(shortcut) == true { Shortcut.saved = shortcut } else { NSSound.beep() }
+				let isTaken = Action.allCases.contains { $0 != action && $0.shortcut == shortcut }
+				if !isTaken, hotKeys?.register(shortcut, for: action) == true {
+					action.shortcut = shortcut
+				} else {
+					NSSound.beep()
+				}
 			}
 			applyEnabled()
 		}

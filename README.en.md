@@ -15,6 +15,7 @@ bar app that uses about 12 MB of memory.
 | Draw | Drag for a line, click for a dot |
 | Undo | <kbd>⌘</kbd><kbd>Z</kbd> |
 | Copy and close | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd> again, or Return |
+| Copy an area at once, without drawing | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>1</kbd> |
 | Close without a copy | Esc |
 
 The menu bar icon turns Pinkshot on and off, changes the shortcut, and controls the start at login.

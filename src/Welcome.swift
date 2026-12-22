@@ -31,7 +31,7 @@ final class Welcome {
 		body.font = .systemFont(ofSize: 13)
 		body.textColor = .secondaryLabelColor
 		body.alignment = .center
-		body.frame = NSRect(x: 30, y: 72, width: size.width - 60, height: 60)
+		body.frame = NSRect(x: 24, y: 62, width: size.width - 48, height: 72)
 
 		let button = NSButton(title: main.title, target: self, action: #selector(chooseMain))
 		button.bezelStyle = .push

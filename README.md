@@ -10,7 +10,7 @@
 
 [جرّبه في الموقع](https://omarafet.github.io/pinkshot/)
 
-<img src="docs/banner.png" alt="صوّر، حوّط، الصق">
+<img src="docs/banner.png" alt="صوّر، حدّد، الصق">
 
 ## التثبيت
 
@@ -46,6 +46,7 @@ curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash
 | ارسم | اسحب لترسم خطًا، واضغط لتضع نقطة |
 | تراجع | اضغط Command + Z |
 | انسخ وأغلق | اضغط Shift + Command + 2 مرة ثانية، أو Return |
+| صوّر وانسخ مباشرة دون رسم | اضغط Shift + Command + 1 |
 | أغلق دون نسخ | اضغط Esc |
 
 من أيقونة التطبيق في شريط القوائم تستطيع أن توقفه، أو تغيّر الاختصار، أو تمنع فتحه مع تشغيل الماك.

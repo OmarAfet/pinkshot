@@ -8,7 +8,7 @@ mkdir -p build
 flags=(-O -swift-version 6 -warnings-as-errors)
 
 if [[ "${1:-}" == test ]]; then
-	swiftc "${flags[@]}" src/{Look,Shortcut,Editor}.swift test/main.swift -o build/test
+	swiftc "${flags[@]}" src/{App,Editor,Install,Look,Shortcut,Welcome}.swift test/main.swift -o build/test
 	exec build/test
 fi
 

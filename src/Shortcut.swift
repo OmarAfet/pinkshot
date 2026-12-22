@@ -1,31 +1,66 @@
 import AppKit
 import Carbon.HIToolbox
 
+/// What a shortcut does. The number identifies it to the system.
+enum Action: UInt32, CaseIterable {
+	/// Select an area, then draw on it.
+	case draw = 1
+	/// Select an area and copy it at once.
+	case quick = 2
+
+	var title: String {
+		switch self {
+		case .draw: "Draw"
+		case .quick: "Copy without drawing"
+		}
+	}
+
+	fileprivate var keyCodeSetting: String {
+		switch self {
+		case .draw: "keyCode"
+		case .quick: "quickKeyCode"
+		}
+	}
+
+	fileprivate var modifiersSetting: String {
+		switch self {
+		case .draw: "modifiers"
+		case .quick: "quickModifiers"
+		}
+	}
+
+	var standard: Shortcut {
+		switch self {
+		case .draw: Shortcut(keyCode: kVK_ANSI_2, modifiers: [.command, .shift])
+		case .quick: Shortcut(keyCode: kVK_ANSI_1, modifiers: [.command, .shift])
+		}
+	}
+
+	var shortcut: Shortcut {
+		get {
+			let store = UserDefaults.standard
+			guard let key = store.object(forKey: keyCodeSetting) as? Int,
+				let flags = store.object(forKey: modifiersSetting) as? Int
+			else { return standard }
+			return Shortcut(keyCode: key, modifiers: .init(rawValue: UInt(flags)))
+		}
+		nonmutating set {
+			UserDefaults.standard.set(newValue.keyCode, forKey: keyCodeSetting)
+			UserDefaults.standard.set(Int(newValue.modifiers.rawValue), forKey: modifiersSetting)
+		}
+	}
+}
+
 /// A global shortcut, stored by physical key, so it works under an Arabic layout too.
 struct Shortcut: Equatable {
 	var keyCode: Int
 	var modifiers: NSEvent.ModifierFlags
 
-	static let standard = Shortcut(keyCode: kVK_ANSI_2, modifiers: [.command, .shift])
 	private static let used: NSEvent.ModifierFlags = [.control, .option, .shift, .command]
 
 	init(keyCode: Int, modifiers: NSEvent.ModifierFlags) {
 		self.keyCode = keyCode
 		self.modifiers = modifiers.intersection(Self.used)
-	}
-
-	static var saved: Shortcut {
-		get {
-			let store = UserDefaults.standard
-			guard let key = store.object(forKey: "keyCode") as? Int,
-				let flags = store.object(forKey: "modifiers") as? Int
-			else { return standard }
-			return Shortcut(keyCode: key, modifiers: .init(rawValue: UInt(flags)))
-		}
-		set {
-			UserDefaults.standard.set(newValue.keyCode, forKey: "keyCode")
-			UserDefaults.standard.set(Int(newValue.modifiers.rawValue), forKey: "modifiers")
-		}
 	}
 
 	/// Without one of these three keys, a global shortcut would take a key you type with.
@@ -75,37 +110,44 @@ struct Shortcut: Equatable {
 	}
 }
 
-/// Registers the shortcut with the system. This needs no Accessibility permission.
+/// Registers the shortcuts with the system. This needs no Accessibility permission.
 @MainActor
-final class HotKey {
-	private var reference: EventHotKeyRef?
-	private static var action: (@MainActor () -> Void)?
+final class HotKeys {
+	private var references: [Action: EventHotKeyRef] = [:]
+	private static var pressed: (@MainActor (Action) -> Void)?
 
-	init(action: @escaping @MainActor () -> Void) {
-		Self.action = action
+	init(pressed handler: @escaping @MainActor (Action) -> Void) {
+		Self.pressed = handler
 		var pressed = EventTypeSpec(
 			eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
 		InstallEventHandler(
 			GetApplicationEventTarget(),
-			{ _, _, _ in
-				MainActor.assumeIsolated { HotKey.action?() }
+			{ _, event, _ in
+				var id = EventHotKeyID()
+				GetEventParameter(
+					event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil,
+					MemoryLayout<EventHotKeyID>.size, nil, &id)
+				guard let action = Action(rawValue: id.id) else { return OSStatus(eventNotHandledErr) }
+				MainActor.assumeIsolated { HotKeys.pressed?(action) }
 				return noErr
 			}, 1, &pressed, nil, nil)
 	}
 
 	@discardableResult
-	func register(_ shortcut: Shortcut) -> Bool {
-		unregister()
-		let id = EventHotKeyID(signature: 0x504E_4B53, id: 1)
+	func register(_ shortcut: Shortcut, for action: Action) -> Bool {
+		if let old = references.removeValue(forKey: action) { UnregisterEventHotKey(old) }
+		var reference: EventHotKeyRef?
+		let id = EventHotKeyID(signature: 0x504E_4B53, id: action.rawValue)
 		let status = RegisterEventHotKey(
 			UInt32(shortcut.keyCode), shortcut.carbonModifiers, id, GetApplicationEventTarget(), 0,
 			&reference)
+		references[action] = reference
 		return status == noErr
 	}
 
-	func unregister() {
-		if let reference { UnregisterEventHotKey(reference) }
-		reference = nil
+	func unregisterAll() {
+		for reference in references.values { UnregisterEventHotKey(reference) }
+		references = [:]
 	}
 }
 
@@ -115,11 +157,11 @@ final class ShortcutRecorder {
 	private var panel: FloatingPanel?
 	private let done: (Shortcut?) -> Void
 
-	init(done: @escaping (Shortcut?) -> Void) {
+	init(for action: Action, done: @escaping (Shortcut?) -> Void) {
 		self.done = done
 		let panel = FloatingPanel(size: NSSize(width: 340, height: 96))
 		let label = NSTextField(
-			wrappingLabelWithString: "Press the new shortcut\nInclude ⌘, ⌥ or ⌃. Esc cancels.")
+			wrappingLabelWithString: "\(action.title): press the new shortcut\nInclude ⌘, ⌥ or ⌃. Esc cancels.")
 		label.alignment = .center
 		label.frame = NSRect(x: 20, y: 28, width: 300, height: 40)
 		panel.contentView?.addSubview(label)

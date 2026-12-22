@@ -2,7 +2,7 @@
 
 Pinkshot is a macOS menu bar app. The user presses Shift-Command-2, selects an area of the screen,
 draws on it in pink, and presses Shift-Command-2 again. The picture is then on the clipboard, ready
-to paste. Source: https://github.com/OmarAfet/pinkshot (MIT).
+to paste. Shift-Command-1 copies an area at once, without drawing. Source: https://github.com/OmarAfet/pinkshot (MIT).
 
 ## Install or update
 
@@ -48,9 +48,10 @@ Settings are in the defaults domain `io.github.omarafet.pinkshot`. Restart the a
 
 | Key | Type | Meaning |
 |-|-|-|
-| `enabled` | bool | The shortcut is on. Default: true |
-| `keyCode` | int | The macOS virtual key code of the shortcut. Default: 19 (the 2 key) |
+| `enabled` | bool | The shortcuts are on. Default: true |
+| `keyCode` | int | The macOS virtual key code of the drawing shortcut. Default: 19 (the 2 key) |
 | `modifiers` | int | The sum of: Shift 131072, Control 262144, Option 524288, Command 1048576. Default: 1179648. Include Control, Option or Command |
+| `quickKeyCode`, `quickModifiers` | int | The same for the shortcut that copies without drawing. Default: 18 (the 1 key) and 1179648 |
 
 Set `keyCode` and `modifiers` together. For example, Option-Command-S:
 

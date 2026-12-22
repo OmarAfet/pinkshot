@@ -98,5 +98,38 @@ for (width, height) in [(3420, 2214), (40, 20), (3000, 60), (60, 2000)] {
 	print("      copied in \(Int(Date().timeIntervalSince(begun) * 1000)) ms")
 	check(copied().pixelsWide == width, "return copies it at full size")
 }
-check(Shortcut.standard.label == "⇧⌘2", "the shortcut reads \(Shortcut.standard.label)")
+check(Action.draw.standard.label == "⇧⌘2" && Action.quick.standard.label == "⇧⌘1", "the shortcuts read ⇧⌘2 and ⇧⌘1")
+
+// The quick copy, from the file that the selection writes.
+let app = App()
+app.pasteboard = board
+@MainActor func panels() -> Int { NSApp.windows.filter { $0 is FloatingPanel && $0.isVisible }.count }
+let png = NSBitmapImageRep(cgImage: screenshot(300, 200)).representation(using: .png, properties: [:])!
+let file = FileManager.default.temporaryDirectory.appendingPathComponent("pinkshot-test.png")
+try png.write(to: file)
+app.selected(file, for: .quick, clipboardBefore: board.changeCount)
+check(board.data(forType: .png) == png, "the quick shortcut copies the picture as it is")
+check(panels() == 0, "the quick shortcut shows no window")
+check(!FileManager.default.fileExists(atPath: file.path), "the temporary file is deleted")
+let afterQuick = board.changeCount
+app.selected(file, for: .quick, clipboardBefore: afterQuick)
+check(board.changeCount == afterQuick, "a cancelled quick selection leaves the clipboard alone")
+try png.write(to: file)
+app.selected(file, for: .draw, clipboardBefore: afterQuick)
+check(panels() == 1 && board.changeCount == afterQuick, "the drawing shortcut opens the window and copies nothing yet")
+
+// The system's own event for each shortcut reaches the right action.
+var heard: [Action] = []
+let keys = HotKeys { heard.append($0) }
+for action in [Action.quick, .draw] {
+	var event: EventRef?
+	CreateEvent(nil, OSType(kEventClassKeyboard), UInt32(kEventHotKeyPressed), 0, 0, &event)
+	var id = EventHotKeyID(signature: 0, id: action.rawValue)
+	SetEventParameter(
+		event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+		MemoryLayout<EventHotKeyID>.size, &id)
+	SendEventToEventTarget(event, GetApplicationEventTarget())
+}
+check(heard == [.quick, .draw], "each shortcut does its own action")
+keys.unregisterAll()
 board.releaseGlobally()
