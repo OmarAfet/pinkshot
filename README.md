@@ -1,72 +1,84 @@
+<div dir="rtl">
+
 <img src="docs/icon.png" width="96" alt="">
 
-# Pinkshot
+# تطبيق Pinkshot
 
-Select an area of your Mac's screen, draw on it in pink, and paste it anywhere. Pinkshot is a menu
-bar app that uses about 12 MB of memory.
+اللغة: العربية | [English](README.en.md)
 
-## Use
+صوّر جزءًا من شاشة الماك، وارسم عليه بالوردي، والصقه في أي مكان. يعمل من شريط القوائم ويستهلك حوالي 12 ميجابايت من الذاكرة.
 
-| Step | Do |
-|-|-|
-| Select an area | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd> (Space selects a window, Esc cancels) |
-| Draw | Drag for a line, click for a dot |
-| Undo | <kbd>⌘</kbd><kbd>Z</kbd> |
-| Copy and close | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd> again, or Return |
-| Close without a copy | Esc |
+[جرّبه في الموقع](https://omarafet.github.io/pinkshot/)
 
-The menu bar icon turns Pinkshot on and off, changes the shortcut, and controls the start at login.
+<img src="docs/banner.png" alt="صوّر، حوّط، الصق">
 
-## Privacy
+## التثبيت
 
-Pinkshot has no network code. A picture goes to your clipboard and nowhere else: macOS writes one
-temporary file during the selection, and Pinkshot deletes it as soon as it has read it.
+الصق هذا في وكيل الذكاء الاصطناعي:
 
-macOS requires the Screen Recording permission for every app that takes screenshots, and only you
-can turn it on.
-
-## Install
-
-Paste this to your AI agent:
+</div>
 
 ```
 Install Pinkshot on this Mac. Follow https://omarafet.github.io/pinkshot/agents.md
 ```
 
-Or paste this in Terminal. The same line updates it.
+<div dir="rtl">
+
+أو الصق هذا في Terminal، والسطر نفسه يحدّث التطبيق:
+
+</div>
 
 ```sh
 curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash
 ```
 
-Then turn on the permission: in the Pinkshot window, choose Open Settings, turn on Pinkshot, and
-choose Quit & Reopen. It needs macOS 14 or later.
+<div dir="rtl">
 
-You can also [download the app](https://github.com/OmarAfet/pinkshot/releases/latest/download/Pinkshot.zip).
-macOS blocks it the first time, because it is not registered with Apple. To allow it, open System
-Settings > Privacy & Security and choose Open Anyway.
+بعدها فعّل الإذن: في نافذة Pinkshot اضغط Open Settings، ثم فعّل Pinkshot، ثم اختر Quit & Reopen. يحتاج التطبيق macOS 14 أو أحدث.
 
-## Change it
+تستطيع أيضًا [تنزيل التطبيق مباشرة](https://github.com/OmarAfet/pinkshot/releases/latest/download/Pinkshot.zip). سيمنعه macOS في أول مرة لأنه غير مسجّل لدى Apple. للسماح به افتح System Settings ثم Privacy & Security واختر Open Anyway.
 
-The colour, pen width and window size are in [`src/Look.swift`](src/Look.swift). `./build.sh`
-builds, installs and starts the app (it needs Xcode). `./build.sh test` runs the tests, which do not touch your
-clipboard.
+## الاستخدام
 
-## Decisions
+| الخطوة | ماذا تفعل |
+|-|-|
+| حدّد جزءًا من الشاشة | اضغط Shift + Command + 2 (زر المسافة يختار نافذة كاملة، وEsc يلغي) |
+| ارسم | اسحب لترسم خطًا، واضغط لتضع نقطة |
+| تراجع | اضغط Command + Z |
+| انسخ وأغلق | اضغط Shift + Command + 2 مرة ثانية، أو Return |
+| أغلق دون نسخ | اضغط Esc |
 
-- **Swift and AppKit, no dependencies.** The menu bar item, the global shortcut and a window that
-  shows over a full-screen app without moving the screen are all AppKit parts.
-- **The selection is macOS's own `screencapture -i`**, so it looks and works as ⇧⌘4 does.
-- **The copy is sRGB**, so the pink in the file is exactly 255, 0, 255.
-- **No Apple certificate.** The app is free of one on purpose, so an update needs the permission
-  again: macOS ties it to the exact build. Your own builds keep it if you have a certificate.
-- **The app moves itself to Applications** when it is opened from another folder, so there is
-  nothing to drag.
+من أيقونة التطبيق في شريط القوائم تستطيع أن توقفه، أو تغيّر الاختصار، أو تمنع فتحه مع تشغيل الماك.
 
-## Remove it
+## الخصوصية
 
-Turn off "Open at Login" in the menu, quit Pinkshot, then delete it from Applications.
+لا يتصل Pinkshot بالإنترنت أبدًا. الصورة تُنسخ لك فقط: يكتب macOS ملفًا مؤقتًا أثناء التحديد، ويحذفه Pinkshot فور قراءته.
 
-## Licence
+يطلب macOS إذن تسجيل الشاشة من كل تطبيق يصوّرها، ولا يفعّل هذا الإذن إلا أنت.
 
-[MIT](LICENSE)
+## التعديل
+
+اللون وسمك القلم وحجم النافذة في الملف [`src/Look.swift`](src/Look.swift). تحتاج Xcode لبناء التطبيق:
+
+</div>
+
+```sh
+git clone https://github.com/OmarAfet/pinkshot.git
+cd pinkshot
+./build.sh        # يبني التطبيق ويثبّته ويشغّله
+./build.sh test   # يشغّل الاختبارات
+```
+
+<div dir="rtl">
+
+أسباب القرارات التقنية موجودة في [النسخة الإنجليزية](README.en.md#decisions).
+
+## إزالة التطبيق
+
+أوقف "Open at Login" من القائمة، ثم أغلق Pinkshot، ثم احذفه من مجلد التطبيقات.
+
+## الرخصة
+
+التطبيق مفتوح المصدر برخصة [MIT](LICENSE)، وخط العناوين في الموقع هو Rubik برخصة [OFL](docs/fonts/OFL.txt).
+
+</div>

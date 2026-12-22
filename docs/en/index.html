@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinkshot: screenshot, draw, paste</title>
+<meta name="description" content="A free Mac app. Select an area of the screen, draw on it in pink, and paste it anywhere.">
+<link rel="canonical" href="https://omarafet.github.io/pinkshot/en/">
+<link rel="alternate" hreflang="ar" href="https://omarafet.github.io/pinkshot/">
+<link rel="alternate" hreflang="en" href="https://omarafet.github.io/pinkshot/en/">
+<meta property="og:title" content="Pinkshot: screenshot, draw, paste">
+<meta property="og:description" content="A free Mac app. Select an area of the screen, draw on it in pink, and paste it anywhere.">
+<meta property="og:url" content="https://omarafet.github.io/pinkshot/en/">
+<meta property="og:image" content="https://omarafet.github.io/pinkshot/en/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/rubik-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<nav class="wrap site">
+	<span><img src="../icon.svg" width="44" height="44" alt="">Pinkshot</span>
+	<a href="../" hreflang="ar" lang="ar">العربية</a>
+</nav>
+<header class="wrap top">
+	<h1>Snap it, circle it, paste it.</h1>
+	<p class="lead">Pinkshot is a free Mac app. Select part of the screen, draw on it in pink, and paste it into Claude Code, Discord or anything else.</p>
+	<div class="ways">
+		<div>
+			<h2>Paste this to your AI agent</h2>
+			<code id="prompt">Install Pinkshot on this Mac. Follow https://omarafet.github.io/pinkshot/agents.md</code>
+			<span class="ring">
+				<svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M250 22C190 0 60-4 20 30c-38 34 34 74 122 74 84 0 134-26 130-56C268 12 170 2 92 10"/></svg>
+				<button class="button" data-copy="prompt">Copy the prompt</button>
+			</span>
+		</div>
+		<div>
+			<h2>Or paste this in Terminal</h2>
+			<code id="line" dir="ltr">curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash</code>
+			<span class="ring"><button class="button" data-copy="line">Copy the command</button></span>
+		</div>
+	</div>
+	<p class="small">For macOS 14 or later. Read <a href="../install.sh">the script</a> first if you like.</p>
+</header>
+
+<main>
+	<section class="wrap" aria-label="Try it">
+		<div class="shot">
+			<canvas id="shot" width="2120" height="1040" role="img" aria-label="A sample screenshot of a sign-up page whose button is out of line. Draw on it with the pointer."></canvas>
+			<div class="bar"><button id="copy">Copy</button><button id="undo">Undo</button></div>
+		</div>
+		<p class="note" id="note" role="status">This one works. Draw on it, copy it, and paste it somewhere.</p>
+	</section>
+
+	<section class="wrap install" id="install">
+		<h2>Three steps to set it up</h2>
+		<ol>
+			<li>
+				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
+					<rect x="44" y="28" width="232" height="112" rx="10" fill="#1d2026"/>
+					<circle cx="59" cy="42" r="4" fill="#596070"/><circle cx="72" cy="42" r="4" fill="#596070"/><circle cx="85" cy="42" r="4" fill="#596070"/>
+					<g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#cfd3db"><text x="60" y="74">Downloading Pinkshot...</text><text x="60" y="98" fill="#fff">Installed</text></g>
+					<path class="mark" d="M60 110c22 4 44-2 68 1"/>
+				</svg></div>
+				<h3>Install it</h3>
+				<p>Copy one of the two lines at the top. Your AI agent or Terminal installs Pinkshot and opens it.</p>
+			</li>
+			<li>
+				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
+					<text x="28" y="42" font-size="12" font-weight="600" fill="#1d2026">Screen &amp; System Audio Recording</text>
+					<rect x="28" y="56" width="264" height="80" rx="9" fill="#f4f5f7" stroke="#d5d8df"/><path d="M40 96h240" stroke="#e1e4ea"/>
+					<rect x="40" y="66" width="20" height="20" rx="5" fill="#c3c7d0"/><rect x="70" y="73" width="70" height="7" rx="3.5" fill="#c3c7d0"/><rect x="250" y="68" width="30" height="17" rx="8.500" fill="#d5d8df"/><circle cx="258.500" cy="76.500" r="7" fill="#fff"/>
+					<image href="../icon.svg" x="38" y="104" width="24" height="24"/><text x="70" y="120" font-size="12" fill="#1d2026">Pinkshot</text>
+					<rect x="250" y="107" width="30" height="17" rx="8.500" fill="#2f7cf6"/><circle cx="271.500" cy="115.500" r="7" fill="#fff"/>
+					<path class="mark" d="M288 98c-20-12-50-6-52 16-2 20 28 28 46 20 18-9 20-30 2-38-8-4-20-4-28-2"/>
+				</svg></div>
+				<h3>Turn on the permission</h3>
+				<p>In the Pinkshot window, choose Open Settings, turn on Pinkshot, then choose Quit &amp; Reopen. macOS lets only you turn this on.</p>
+			</li>
+			<li>
+				<div class="pic"><svg viewBox="0 0 320 168" aria-hidden="true">
+					<g fill="#f4f5f7" stroke="#c9cdd6" stroke-width="1.500"><rect x="54" y="56" width="62" height="56" rx="10"/><rect x="129" y="56" width="62" height="56" rx="10"/><rect x="204" y="56" width="62" height="56" rx="10"/></g>
+					<g font-size="25" font-weight="600" text-anchor="middle" fill="#1d2026"><text x="85" y="93">⇧</text><text x="160" y="93">⌘</text><text x="235" y="93">2</text></g>
+					<path class="mark" d="M58 131c60 6 140-6 206-1"/>
+				</svg></div>
+				<h3>Press Shift Command 2</h3>
+				<p>Select an area and draw. Press the same keys again and the picture is on your clipboard.</p>
+			</li>
+		</ol>
+	</section>
+
+	<section class="wrap more">
+		<div>
+			<h2>What it does with your screen</h2>
+			<p>It takes a picture when you press the shortcut, and puts it on your clipboard. No picture is kept on the disk, and the app has no network code.</p>
+			<p>macOS asks for the permission because any app that takes screenshots can see the screen. The <a href="https://github.com/OmarAfet/pinkshot">source code</a> is open, so you can check what this one does.</p>
+		</div>
+		<div>
+			<h2>While you draw</h2>
+			<dl>
+				<dt>Drag</dt><dd>Draw a line</dd>
+				<dt>Click</dt><dd>Make a dot</dd>
+				<dt>⌘Z</dt><dd>Undo the last mark</dd>
+				<dt>⇧⌘2</dt><dd>Copy and close, with or without a drawing</dd>
+				<dt>Esc</dt><dd>Close without a copy</dd>
+			</dl>
+			<p>The menu bar icon turns Pinkshot off, changes the shortcut, and stops it from opening at login.</p>
+		</div>
+	</section>
+</main>
+
+<footer class="wrap">
+	<span>Free, under the MIT licence.</span>
+	<a href="https://github.com/OmarAfet/pinkshot">Source on GitHub</a>
+	<a href="https://github.com/OmarAfet/pinkshot/blob/main/README.en.md#install">Other ways to install</a>
+	<a href="../agents.md">For AI agents</a>
+	<a href="https://github.com/OmarAfet/pinkshot/issues">Report a problem</a>
+	<a href="https://github.com/OmarAfet/pinkshot/blob/main/README.en.md#remove-it">Remove it</a>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>
