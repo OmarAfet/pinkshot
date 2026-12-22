@@ -1,33 +1,22 @@
 #!/bin/bash
-# ./release.sh image   make build/Pinkshot.dmg only
-# ./release.sh         make it, have Apple notarize it, and publish it as a GitHub release
-#
-# Publishing needs, once:
-#   - a "Developer ID Application" certificate (Xcode > Settings > Accounts > Manage Certificates)
-#   - xcrun notarytool store-credentials pinkshot
+# ./release.sh zip   make build/Pinkshot.zip only
+# ./release.sh       make it and publish it as the GitHub release of the version in Info.plist
 set -euo pipefail
 cd "$(dirname "$0")"
 version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
-image=build/Pinkshot.dmg
-
-if [[ "${1:-}" != image ]]; then
-	security find-identity -v -p codesigning | grep -q "Developer ID Application" ||
-		{ echo "No Developer ID Application certificate in the keychain." >&2; exit 1; }
-	[[ -z "$(git status --porcelain)" ]] || { echo "Commit your changes first." >&2; exit 1; }
+if [[ "${1:-}" != zip && -n "$(git status --porcelain)" ]]; then
+	echo "Commit your changes first." >&2
+	exit 1
 fi
 
-./build.sh bundle
-folder=$(mktemp -d)
-ditto build/Pinkshot.app "$folder/Pinkshot.app"
-rm -rf build/Pinkshot.app "$image"
-hdiutil create -quiet -volname Pinkshot -srcfolder "$folder" -format UDZO "$image"
-rm -rf "$folder"
-echo "Made $image"
-[[ "${1:-}" == image ]] && exit 0
+# "-" signs without a certificate, so no person's name is in the public app.
+PINKSHOT_SIGN=- ./build.sh bundle
+rm -f build/Pinkshot.zip
+ditto -c -k --keepParent build/Pinkshot.app build/Pinkshot.zip
+rm -rf build/Pinkshot.app
+echo "Made build/Pinkshot.zip"
+[[ "${1:-}" == zip ]] && exit 0
 
-codesign --sign "Developer ID Application" --timestamp "$image"
-xcrun notarytool submit "$image" --keychain-profile pinkshot --wait
-xcrun stapler staple "$image"
-spctl --assess --type open --context context:primary-signature --verbose "$image"
 git push
-gh release create "v$version" "$image" --title "Pinkshot $version" --generate-notes
+gh release create "v$version" build/Pinkshot.zip --title "Pinkshot $version" --notes \
+	"Install or update: \`curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash\`"

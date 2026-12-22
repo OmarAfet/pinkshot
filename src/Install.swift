@@ -1,6 +1,6 @@
 import AppKit
 
-/// Opened from the downloaded disk image, the app puts itself in Applications and starts from
+/// Opened from the Downloads folder, the app puts itself in Applications and starts from
 /// there. The user does not drag anything.
 @MainActor
 enum Install {
@@ -8,10 +8,7 @@ enum Install {
 
 	/// True when a copy in Applications takes over and this one must do nothing more.
 	static func moveToApplications() -> Bool {
-		if CommandLine.arguments.contains(installedFlag) {
-			ejectDiskImage()
-			return false
-		}
+		if CommandLine.arguments.contains(installedFlag) { return false }
 		let here = Bundle.main.bundleURL
 		let files = FileManager.default
 		let shared = URL(fileURLWithPath: "/Applications", isDirectory: true)
@@ -78,13 +75,5 @@ enum Install {
 		process.standardError = FileHandle.nullDevice
 		guard (try? process.run()) != nil else { return }
 		process.waitUntilExit()
-	}
-
-	private static func ejectDiskImage() {
-		// The first copy must quit before its disk image can go.
-		DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-			let image = URL(fileURLWithPath: "/Volumes/Pinkshot", isDirectory: true)
-			try? NSWorkspace.shared.unmountAndEjectDevice(at: image)
-		}
 	}
 }

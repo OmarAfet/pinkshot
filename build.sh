@@ -29,8 +29,8 @@ rm build/Pinkshot-arm64 build/Pinkshot-x86_64
 # macOS ties the Screen Recording permission to the signature. With a certificate the permission
 # stays after a rebuild. With "-" (no certificate) you allow the app again after each rebuild.
 identities=$(security find-identity -v -p codesigning)
-if [[ "$identities" == *"Developer ID Application"* ]]; then
-	sign=("Developer ID Application" --timestamp)
+if [[ -n "${PINKSHOT_SIGN:-}" ]]; then
+	sign=("$PINKSHOT_SIGN")
 elif [[ "$identities" == *"Apple Development"* ]]; then
 	sign=("Apple Development")
 else

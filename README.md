@@ -27,18 +27,29 @@ can turn it on.
 
 ## Install
 
-The first download is on its way. Until then, build it. It needs macOS 14 or later and Xcode.
+Paste this to your AI agent:
+
+```
+Install Pinkshot on this Mac. Follow https://omarafet.github.io/pinkshot/agents.md
+```
+
+Or paste this in Terminal. The same line updates it.
 
 ```sh
-git clone https://github.com/OmarAfet/pinkshot.git
-cd pinkshot
-./build.sh
+curl -fsSL https://omarafet.github.io/pinkshot/install.sh | bash
 ```
+
+Then turn on the permission: in the Pinkshot window, choose Open Settings, turn on Pinkshot, and
+choose Quit & Reopen. It needs macOS 14 or later.
+
+You can also [download the app](https://github.com/OmarAfet/pinkshot/releases/latest/download/Pinkshot.zip).
+macOS blocks it the first time, because it is not registered with Apple. To allow it, open System
+Settings > Privacy & Security and choose Open Anyway.
 
 ## Change it
 
 The colour, pen width and window size are in [`src/Look.swift`](src/Look.swift). `./build.sh`
-builds, installs and starts the app. `./build.sh test` runs the tests, which do not touch your
+builds, installs and starts the app (it needs Xcode). `./build.sh test` runs the tests, which do not touch your
 clipboard.
 
 ## Decisions
@@ -47,7 +58,9 @@ clipboard.
   shows over a full-screen app without moving the screen are all AppKit parts.
 - **The selection is macOS's own `screencapture -i`**, so it looks and works as ⇧⌘4 does.
 - **The copy is sRGB**, so the pink in the file is exactly 255, 0, 255.
-- **The app moves itself to Applications** when it is opened from the disk image, so there is
+- **No Apple certificate.** The app is free of one on purpose, so an update needs the permission
+  again: macOS ties it to the exact build. Your own builds keep it if you have a certificate.
+- **The app moves itself to Applications** when it is opened from another folder, so there is
   nothing to drag.
 
 ## Remove it
